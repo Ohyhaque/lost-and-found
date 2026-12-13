@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff dashboard · BUFT Lost &amp; Found Hub</title>
+  <meta name="theme-color" content="#161651">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>(function(){try{var t=localStorage.getItem('buft_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <div class="container" style="max-width:none">
+      <a class="brand" href="admin.html">
+        <img class="brand-logo" src="assets/img/buft-logo.png" alt="BUFT crest" width="48" height="48">
+        <span class="brand-text"><strong>Lost &amp; Found · Staff</strong><small>BGMEA University of Fashion &amp; Technology</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm" href="index.html" target="_blank" rel="noopener">View public site <span data-icon="arrowRight"></span></a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <dialog id="admin-dialog" aria-labelledby="ad-title">
+    <button class="icon-btn dialog-close" type="button" aria-label="Close" id="ad-close"><span data-icon="x"></span></button>
+    <div id="ad-content"></div>
+  </dialog>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

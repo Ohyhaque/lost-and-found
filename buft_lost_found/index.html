@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost &amp; Found Hub · BGMEA University of Fashion &amp; Technology</title>
+  <meta name="description" content="The official lost and found board of BGMEA University of Fashion & Technology (BUFT). Report lost belongings, post found items and get them back to their owners.">
+  <meta name="theme-color" content="#161651">
+  <meta property="og:title" content="BUFT Lost & Found Hub">
+  <meta property="og:description" content="Report lost belongings, post found items and get them back to their owners.">
+  <meta property="og:image" content="assets/img/buft-logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>(function(){try{var t=localStorage.getItem('buft_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#browse">Skip to items</a>
+  <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/buft-logo.png" alt="BUFT crest" width="48" height="48">
+        <span class="brand-text"><strong>Lost &amp; Found Hub</strong><small>BGMEA University of Fashion &amp; Technology</small></span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" id="main-nav" aria-label="Main">
+          <a href="index.html" aria-current="page">Browse</a>
+          <a href="track.html">Track a report</a>
+          <a href="#how">How it works</a>
+          <a href="admin.html">Admin</a>
+          <a href="report.html" class="nav-cta"><span data-icon="plus"></span>Report an item</a>
+        </nav>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <button class="icon-btn menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="pill"><span class="dot"><span data-icon="shield"></span></span>Official BUFT campus service</span>
+          <h1>Lost something on campus? Let's <em>bring it back.</em></h1>
+          <p class="lead">One trusted place for BUFT students and staff to report lost belongings, post what they've found and get every item back to its owner, safely and quickly.</p>
+          <form class="hero-search" id="hero-search" role="search">
+            <label><span data-icon="search"></span><span class="visually-hidden">Search items</span>
+              <input type="search" name="q" placeholder="Try “ID card”, “keys”, “library”…" autocomplete="off">
+            </label>
+            <button class="btn" type="submit">Search</button>
+          </form>
+          <div class="hero-actions">
+            <a class="btn btn-lost" href="report.html?type=lost"><span data-icon="search"></span>I lost something</a>
+            <a class="btn btn-found" href="report.html?type=found"><span data-icon="hand"></span>I found something</a>
+            <a class="btn btn-glass" href="track.html"><span data-icon="ticket"></span>Track a report</a>
+          </div>
+        </div>
+        <aside class="crest-card" aria-label="About this service">
+          <img src="assets/img/buft-logo.png" alt="BGMEA University of Fashion &amp; Technology crest" width="170" height="172">
+          <h2>Lost &amp; Found Office</h2>
+          <p>Every report is reviewed by university staff before it goes public.</p>
+          <div class="crest-stats">
+            <div><b id="crest-month">–</b><span>Returned this month</span></div>
+            <div><b id="crest-rate">–</b><span>Recovery rate</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Live statistics">
+      <div class="container stats-grid">
+        <div class="stat"><div class="stat-icon lost"><span data-icon="search"></span></div><div><b id="stat-lost">–</b><span>Items still missing</span></div></div>
+        <div class="stat"><div class="stat-icon found"><span data-icon="hand"></span></div><div><b id="stat-found">–</b><span>Found, awaiting owner</span></div></div>
+        <div class="stat"><div class="stat-icon info"><span data-icon="heart"></span></div><div><b id="stat-resolved">–</b><span>Reunited with owners</span></div></div>
+        <div class="stat"><div class="stat-icon warn"><span data-icon="chart"></span></div><div><b id="stat-rate">–</b><span>Recovery rate</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="browse">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Notice board</span>
+            <h2>Browse items</h2>
+            <p>Click any item to see details, matching reports and to send a claim.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Show">
+            <button type="button" data-status="open" aria-pressed="true">Active</button>
+            <button type="button" data-status="resolved" aria-pressed="false">Reunited</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <div class="search-field">
+              <label class="visually-hidden" for="search">Search items</label>
+              <span data-icon="search"></span>
+              <input id="search" type="search" placeholder="Search by item, place or description…" autocomplete="off">
+            </div>
+            <div class="segmented" role="group" aria-label="Item type">
+              <button type="button" data-type="" aria-pressed="true">All</button>
+              <button type="button" data-type="lost" aria-pressed="false">Lost</button>
+              <button type="button" data-type="found" aria-pressed="false">Found</button>
+            </div>
+            <label class="visually-hidden" for="sort">Sort by</label>
+            <select id="sort" class="select-sm">
+              <option value="newest">Newest first</option>
+              <option value="date">By lost / found date</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">A–Z</option>
+            </select>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+        </div>
+
+        <div class="results-meta"><span id="results-count" aria-live="polite"></span><button class="link-btn" type="button" id="clear-filters" hidden>Clear all filters</button></div>
+        <div id="results" class="grid"></div>
+        <div class="load-more"><button class="btn btn-outline" type="button" id="load-more" hidden>Load more</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="how" style="padding-top:1rem">
+      <div class="container">
+        <div class="section-head"><div><span class="kicker">Simple &amp; safe</span><h2>How it works</h2></div></div>
+        <div class="steps">
+          <div class="step"><div class="stat-icon lost"><span data-icon="edit"></span></div><h3>Report it</h3><p>Describe what you lost or found, where and when. Add a photo if you have one.</p></div>
+          <div class="step"><div class="stat-icon warn"><span data-icon="shield"></span></div><h3>Staff review</h3><p>The Lost &amp; Found office checks every report before it appears on the public board.</p></div>
+          <div class="step"><div class="stat-icon info"><span data-icon="sparkles"></span></div><h3>Smart matching</h3><p>The system compares lost and found reports and highlights likely matches.</p></div>
+          <div class="step"><div class="stat-icon found"><span data-icon="heart"></span></div><h3>Claim &amp; reunite</h3><p>Send a claim with proof of ownership. Staff verify it and connect you with the finder.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" style="padding-top:1rem">
+      <div class="container">
+        <div class="section-head"><div><span class="kicker">Good to know</span><h2>Frequently asked questions</h2></div></div>
+        <div class="faq">
+          <details><summary>Is my phone number or email shown publicly?</summary><p>No. Contact details are only visible to Lost &amp; Found staff. The public board only shows the item, place and date.</p></details>
+          <details><summary>How do I prove an item is mine?</summary><p>Mention details only the owner would know: marks, scratches, contents, lock-screen picture, or a serial number. Staff compare this with the finder's report.</p></details>
+          <details><summary>How can I check on my report?</summary><p>After you submit, you get a reference code (like BUFT-7KQ2XM). Enter it with your phone or email on the <a href="track.html">Track a report</a> page.</p></details>
+          <details><summary>What should I avoid posting?</summary><p>Never post full card numbers, passwords, or anything that would let a stranger claim the item. Keep the identifying details for your claim.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2>Found something that isn't yours?</h2><p>A two-minute report could make someone's day.</p></div>
+          <a class="btn btn-light btn-lg" href="report.html?type=found">Report a found item <span data-icon="arrowRight"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/img/buft-logo.png" alt="" width="64" height="64">
+          <div><strong>BUFT Lost &amp; Found Hub</strong>BGMEA University of Fashion &amp; Technology.<br>Helping our campus community recover what matters.</div>
+        </div>
+        <div><h4>Quick links</h4><ul><li><a href="report.html?type=lost">Report a lost item</a></li><li><a href="report.html?type=found">Report a found item</a></li><li><a href="track.html">Track a report</a></li></ul></div>
+        <div><h4>Staying safe</h4><ul><li>Never share passwords or PINs</li><li>Hand valuables to campus security</li><li><a href="admin.html">Staff sign in</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> BUFT Lost &amp; Found Hub. All rights reserved.</span><span>Built for the BUFT community</span></div>
+    </div>
+  </footer>
+
+  <dialog id="item-dialog" aria-labelledby="dlg-title">
+    <button class="icon-btn dialog-close" type="button" aria-label="Close" id="dlg-close"><span data-icon="x"></span></button>
+    <div id="dlg-content"></div>
+  </dialog>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report an item · BUFT Lost &amp; Found Hub</title>
+  <meta name="description" content="Report a lost or found item at BGMEA University of Fashion & Technology.">
+  <meta name="theme-color" content="#161651">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>(function(){try{var t=localStorage.getItem('buft_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#report-form">Skip to form</a>
+  <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/buft-logo.png" alt="BUFT crest" width="48" height="48">
+        <span class="brand-text"><strong>Lost &amp; Found Hub</strong><small>BGMEA University of Fashion &amp; Technology</small></span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" id="main-nav" aria-label="Main">
+          <a href="index.html">Browse</a>
+          <a href="track.html">Track a report</a>
+          <a href="index.html#how">How it works</a>
+          <a href="admin.html">Admin</a>
+          <a href="report.html" class="nav-cta" aria-current="page"><span data-icon="plus"></span>Report an item</a>
+        </nav>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <button class="icon-btn menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Report an item</span></div>
+        <h1>Report an item</h1>
+        <p>Tell us what happened. Staff review every report before it appears on the board, usually within one working day.</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <div class="layout-2">
+        <div class="panel" id="form-card">
+          <form id="report-form" novalidate>
+            <div class="form-error" id="form-error" role="alert"></div>
+
+            <div class="form-section">
+              <div class="panel-title"><span class="num">1</span>What happened?</div>
+              <div class="type-toggle" role="radiogroup" aria-label="Report type">
+                <div>
+                  <input type="radio" id="t-lost" name="type" value="lost" checked>
+                  <label for="t-lost"><span class="stat-icon lost"><span data-icon="search"></span></span><span><strong>I lost something</strong><small>Let finders know to look out for it</small></span></label>
+                </div>
+                <div>
+                  <input type="radio" id="t-found" name="type" value="found">
+                  <label for="t-found"><span class="stat-icon found"><span data-icon="hand"></span></span><span><strong>I found something</strong><small>Help it get back to its owner</small></span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="panel-title"><span class="num">2</span>About the item</div>
+              <div class="field">
+                <label for="title">What is it? <span class="req">*</span></label>
+                <input id="title" name="title" required minlength="3" maxlength="120" placeholder="e.g. Black leather wallet, blue water bottle">
+                <div class="field-error"></div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="category">Category <span class="req">*</span></label>
+                  <select id="category" name="category" required><option value="">Loading…</option></select>
+                  <div class="field-error"></div>
+                </div>
+                <div class="field">
+                  <label for="event_date" id="date-label">Date lost <span class="req">*</span></label>
+                  <input id="event_date" name="event_date" type="date" required>
+                  <div class="field-error"></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="location">Where? <span class="req">*</span> <span class="hint">pick a place or type your own</span></label>
+                <input id="location" name="location" required minlength="2" maxlength="120" list="location-list" placeholder="e.g. Library, 2nd floor" autocomplete="off">
+                <datalist id="location-list"></datalist>
+                <div class="field-error"></div>
+              </div>
+              <div class="field">
+                <label for="description">Description <span class="req">*</span></label>
+                <textarea id="description" name="description" required minlength="10" maxlength="2000" placeholder="Colour, brand, size, marks, what's inside… Keep secret details (like card numbers) for the claim."></textarea>
+                <div class="field-foot"><div class="field-error"></div><span class="hint" id="desc-count">0 / 2000</span></div>
+              </div>
+              <div class="field">
+                <span style="font-weight:700;font-size:.88rem">Photo <span class="hint">(optional, but it helps a lot)</span></span>
+                <div class="dropzone" id="dropzone">
+                  <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Upload a photo">
+                  <div class="dz-icon"><span data-icon="image"></span></div>
+                  <p><strong>Click to upload</strong> or drag a photo here</p>
+                  <small id="dz-hint">JPG, PNG or WebP · up to 4 MB</small>
+                </div>
+                <div class="preview" id="preview" hidden></div>
+                <div class="field-error"></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="panel-title"><span class="num">3</span>Your details</div>
+              <div class="row">
+                <div class="field">
+                  <label for="reporter_name">Your name <span class="req">*</span></label>
+                  <input id="reporter_name" name="reporter_name" required maxlength="100" autocomplete="name">
+                  <div class="field-error"></div>
+                </div>
+                <div class="field">
+                  <label for="reporter_id">Student / staff ID <span class="hint">(optional)</span></label>
+                  <input id="reporter_id" name="reporter_id" maxlength="40" placeholder="e.g. 221-015-621">
+                  <div class="field-error"></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="reporter_contact">Phone or email <span class="req">*</span></label>
+                <input id="reporter_contact" name="reporter_contact" required maxlength="120" placeholder="01XXXXXXXXX or name@buft.edu.bd">
+                <div class="field-error"></div>
+              </div>
+              <div class="callout"><span data-icon="lock"></span><span>Your contact details are only visible to Lost &amp; Found staff. They are never shown on the public board.</span></div>
+              <div class="field" style="margin-top:1rem">
+                <label class="check"><input type="checkbox" id="consent" required> I confirm this report is accurate and I agree that staff may contact me about it.</label>
+                <div class="field-error"></div>
+              </div>
+            </div>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="btn btn-lg btn-block" type="submit" id="submit-btn"><span data-icon="check"></span>Submit report</button>
+          </form>
+        </div>
+
+        <aside>
+          <div class="panel">
+            <div class="panel-title"><span data-icon="sparkles"></span>Tips for a good report</div>
+            <ul class="side-list">
+              <li><span data-icon="check"></span><span><b>Be specific</b>Brand, colour, size and any stickers or scratches.</span></li>
+              <li><span data-icon="check"></span><span><b>Add a photo</b>Reports with photos are much easier to match.</span></li>
+              <li><span data-icon="check"></span><span><b>Keep a secret</b>Hold back one detail to prove ownership later.</span></li>
+              <li><span data-icon="check"></span><span><b>Save your reference</b>You'll get a code to track your report.</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span data-icon="ticket"></span>Already reported?</div>
+            <p class="hint" style="font-size:.88rem">Check the status of your report or claim with your reference code.</p>
+            <a class="btn btn-outline btn-block" href="track.html">Track a report</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0"><span>© <span data-year></span> BUFT Lost &amp; Found Hub · BGMEA University of Fashion &amp; Technology</span><span>Never share passwords or payment details through this site.</span></div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

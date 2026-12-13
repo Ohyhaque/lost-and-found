@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track a report · BUFT Lost &amp; Found Hub</title>
+  <meta name="description" content="Check the status of your lost or found report or ownership claim.">
+  <meta name="theme-color" content="#161651">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>(function(){try{var t=localStorage.getItem('buft_theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/buft-logo.png" alt="BUFT crest" width="48" height="48">
+        <span class="brand-text"><strong>Lost &amp; Found Hub</strong><small>BGMEA University of Fashion &amp; Technology</small></span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" id="main-nav" aria-label="Main">
+          <a href="index.html">Browse</a>
+          <a href="track.html" aria-current="page">Track a report</a>
+          <a href="index.html#how">How it works</a>
+          <a href="admin.html">Admin</a>
+          <a href="report.html" class="nav-cta"><span data-icon="plus"></span>Report an item</a>
+        </nav>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <button class="icon-btn menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Track a report</span></div>
+        <h1>Track your report</h1>
+        <p>Enter the reference code you received (BUFT-… for reports, CLM-… for claims) and the phone or email you used.</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <div class="layout-2">
+        <div>
+          <div class="panel">
+            <form id="track-form" novalidate>
+              <div class="form-error" id="track-error" role="alert"></div>
+              <div class="row">
+                <div class="field">
+                  <label for="code">Reference code</label>
+                  <input id="code" name="code" required maxlength="16" placeholder="BUFT-7KQ2XM" autocomplete="off" style="text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em">
+                </div>
+                <div class="field">
+                  <label for="contact">Phone or email</label>
+                  <input id="contact" name="contact" required maxlength="120" placeholder="01XXXXXXXXX or name@buft.edu.bd">
+                </div>
+              </div>
+              <button class="btn" type="submit" id="track-btn"><span data-icon="search"></span>Check status</button>
+            </form>
+          </div>
+          <div id="track-result"></div>
+        </div>
+        <aside class="panel">
+          <div class="panel-title"><span data-icon="info"></span>What the statuses mean</div>
+          <ul class="side-list">
+            <li><span class="badge pending">Under review</span><span>Staff are checking your report.</span></li>
+            <li><span class="badge open">Live</span><span>Visible on the public board.</span></li>
+            <li><span class="badge resolved">Returned</span><span>The item is back with its owner.</span></li>
+            <li><span class="badge rejected">Not published</span><span>Incomplete or duplicate. Contact the office.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0"><span>© <span data-year></span> BUFT Lost &amp; Found Hub · BGMEA University of Fashion &amp; Technology</span><span>Never share passwords or payment details through this site.</span></div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/track.js"></script>
+</body>
+</html>
